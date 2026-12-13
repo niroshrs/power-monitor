@@ -1,0 +1,5 @@
+minimalmodbus
+pyserial
+clickhouse-connect
+fastapi
+uvicorn[standard]

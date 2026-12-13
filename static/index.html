@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Power telemetry · Nullchapter</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Power telemetry home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><b>POWER</b><small>FIELD MONITOR</small></span>
+        </a>
+        <div class="top-meta">
+          <label class="meter-id" for="meter-select">EN8400
+            <select id="meter-select" aria-label="Modbus slave ID">
+              <option value="1">ID 01</option>
+              <option value="2">ID 02</option>
+              <option value="3">ID 03</option>
+              <option value="4">ID 04</option>
+              <option value="5">ID 05</option>
+              <option value="6">ID 06</option>
+              <option value="7">ID 07</option>
+              <option value="8">ID 08</option>
+              <option value="9">ID 09</option>
+              <option value="10">ID 10</option>
+            </select>
+          </label>
+          <span class="connection"><i id="connection-dot"></i><span id="connection-label">CONNECTING</span></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="overview" aria-labelledby="overview-title">
+          <div class="overview-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THREE-PHASE / LIVE READOUT</p>
+            <h1 id="overview-title"><span id="hero-power">—</span><small>kW</small></h1>
+            <p class="overview-label">Active power across the bus</p>
+            <p class="sample-time">LAST SAMPLE <time id="sample-time">WAITING FOR METER</time></p>
+          </div>
+          <div class="phase-display" aria-label="Power by phase">
+            <div class="phase-rail phase-r"><span class="phase-code">R</span><span class="phase-track"><i></i></span><span class="phase-reading"><b id="power-r">—</b><small>kW</small></span></div>
+            <div class="phase-rail phase-y"><span class="phase-code">Y</span><span class="phase-track"><i></i></span><span class="phase-reading"><b id="power-y">—</b><small>kW</small></span></div>
+            <div class="phase-rail phase-b"><span class="phase-code">B</span><span class="phase-track"><i></i></span><span class="phase-reading"><b id="power-b">—</b><small>kW</small></span></div>
+          </div>
+          <div class="overview-corner" aria-hidden="true">
+            <span>SUPPLY</span>
+            <svg viewBox="0 0 120 120"><path d="M60 8v34M60 78v34M8 60h34M78 60h34M23 23l24 24M73 73l24 24M97 23 73 47M47 73 23 97"/><circle cx="60" cy="60" r="18"/><circle cx="60" cy="60" r="4"/></svg>
+            <span>3P · 4W</span>
+          </div>
+        </section>
+
+        <section class="quick-readouts" aria-label="System readouts">
+          <article class="readout readout-primary"><p>APPARENT POWER</p><strong id="quick-apparent">—</strong><span>kVA</span></article>
+          <article class="readout"><p>POWER FACTOR</p><strong id="quick-pf">—</strong><span>avg</span></article>
+          <article class="readout"><p>LINE VOLTAGE</p><strong id="quick-voltage">—</strong><span>V avg</span></article>
+          <article class="readout"><p>LINE CURRENT</p><strong id="quick-current">—</strong><span>A total</span></article>
+          <article class="readout"><p>FREQUENCY</p><strong id="quick-frequency">—</strong><span>Hz</span></article>
+          <article class="readout readout-energy"><p>ENERGY REGISTER</p><strong id="quick-energy">—</strong><span>kWh</span></article>
+        </section>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MEASURED PARAMETERS</p>
+            <h2>Load profile</h2>
+          </div>
+          <div class="range-control" role="group" aria-label="Chart time range">
+            <button data-range="15m">15m</button>
+            <button data-range="1h" class="selected" aria-pressed="true">1h</button>
+            <button data-range="6h">6h</button>
+            <button data-range="24h">24h</button>
+            <button data-range="7d">7d</button>
+          </div>
+        </div>
+
+        <div class="chart-grid" id="chart-grid" aria-live="polite"></div>
+        <div class="data-footer">
+          <span><i class="footer-mark"></i><span id="sample-count">NO SAMPLES</span></span>
+          <span>AUTO REFRESH <b>5 SEC</b></span>
+          <span>LOCAL LOGGER · METER 01</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>POWER TELEMETRY</span>
+        <span>R / Y / B PHASE MONITORING</span>
+      </footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
